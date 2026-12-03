@@ -1,0 +1,79 @@
+
+/* =========================================
+   HireSphere - Loader
+   Purple Theme
+========================================= */
+
+.loader-wrapper {
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 17px;
+    padding: 30px 20px;
+    background: transparent;
+}
+
+.loader-fullscreen {
+    min-height: 100vh;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(250, 248, 255, 0.96);
+    backdrop-filter: blur(5px);
+}
+
+/* Spinner */
+
+.loader-spinner {
+    width: 48px;
+    height: 48px;
+    position: relative;
+    border: 4px solid #eadffc;
+    border-top-color: #8955d6;
+    border-right-color: #b28aef;
+    border-radius: 50%;
+    animation: hiresphere-spin 0.8s linear infinite;
+}
+
+.loader-spinner::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 3px solid transparent;
+    border-bottom-color: #7040c5;
+    border-radius: 50%;
+    animation: hiresphere-spin-reverse 1.2s linear infinite;
+}
+
+.loader-message {
+    margin: 0;
+    color: #7951b5;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+@keyframes hiresphere-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hiresphere-spin-reverse {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-spinner,
+    .loader-spinner::after {
+        animation-duration: 3s;
+    }
+}

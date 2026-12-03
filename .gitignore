@@ -1,0 +1,19 @@
+# Backend Environment
+backend/.env
+backend/.env.*
+
+# Frontend Environment
+frontend/.env
+frontend/.env.*
+
+backend/uploads/
+
+# Dependencies
+node_modules/
+
+# Build files   
+dist/
+build/
+
+# Logs
+*.log

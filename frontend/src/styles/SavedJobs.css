@@ -1,0 +1,238 @@
+
+/* ==============================
+   SAVED JOBS PAGE
+   HireSphere - Purple Theme
+============================== */
+
+.saved-jobs-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    color: #29213f;
+    background: #faf9fd;
+}
+
+/* Page Heading */
+
+.saved-jobs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.saved-jobs-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+    font-weight: 750;
+    color: #29213f;
+}
+
+.saved-jobs-heading p {
+    max-width: 600px;
+    margin: 0;
+    color: #77718b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.page-eyebrow {
+    display: inline-block;
+    color: #8054d6;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.saved-jobs-heading-icon {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8054d6;
+    background: #eee8ff;
+    border: 1px solid #e2d7ff;
+    border-radius: 22px;
+}
+
+/* Saved Jobs Summary */
+
+.saved-jobs-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    margin-bottom: 26px;
+    background: #ffffff;
+    border: 1px solid #eee9f7;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(48, 29, 87, 0.04);
+}
+
+.saved-jobs-summary > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #7044c2;
+}
+
+.saved-jobs-summary svg {
+    flex-shrink: 0;
+}
+
+.saved-jobs-summary span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #352b4c;
+}
+
+/* Jobs Grid */
+
+.saved-jobs-page .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Empty State */
+
+.saved-jobs-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 45px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #d9ccef;
+    border-radius: 20px;
+}
+
+.saved-empty-icon {
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    color: #8054d6;
+    background: #f0eaff;
+    border-radius: 25px;
+}
+
+.saved-jobs-empty h2 {
+    margin: 0 0 10px;
+    color: #302642;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.saved-jobs-empty p {
+    max-width: 440px;
+    margin: 0 0 25px;
+    color: #817b91;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Explore Jobs Button */
+
+.saved-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8054d6, #6335b5);
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.saved-explore-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #7043c5, #51299d);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(112, 67, 197, 0.22);
+}
+
+/* Error Message */
+
+.saved-jobs-page .dashboard-error {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    color: #b42332;
+    background: #fff0f1;
+    border: 1px solid #ffd5d9;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .saved-jobs-page .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .saved-jobs-page {
+        padding: 20px 15px;
+    }
+
+    .saved-jobs-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .saved-jobs-heading h1 {
+        font-size: 26px;
+    }
+
+    .saved-jobs-heading p {
+        font-size: 13px;
+    }
+
+    .saved-jobs-heading-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 16px;
+    }
+
+    .saved-jobs-heading-icon svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .saved-jobs-summary {
+        padding: 15px;
+    }
+
+    .saved-jobs-empty {
+        min-height: 300px;
+        padding: 30px 18px;
+    }
+
+    .saved-jobs-empty h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .saved-jobs-heading-icon {
+        display: none;
+    }
+
+    .saved-jobs-heading h1 {
+        font-size: 24px;
+    }
+}

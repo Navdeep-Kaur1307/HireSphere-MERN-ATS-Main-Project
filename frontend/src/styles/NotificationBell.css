@@ -1,0 +1,280 @@
+
+/* =========================================
+   HireSphere - Notification Bell
+   Purple Theme
+========================================= */
+
+.notification-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Bell Button */
+
+.notification-bell {
+    width: 43px;
+    height: 43px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee5f8;
+    border-radius: 12px;
+    color: #7950c2;
+    background: #f8f4ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.notification-bell:hover {
+    color: #ffffff;
+    background: #7950c2;
+    border-color: #7950c2;
+    box-shadow: 0 5px 14px rgba(121, 80, 194, 0.2);
+}
+
+/* Unread Count */
+
+.notification-count {
+    min-width: 19px;
+    height: 19px;
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+    color: #ffffff;
+    background: #e34f70;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* Dropdown */
+
+.notification-dropdown {
+    width: 370px;
+    max-width: calc(100vw - 30px);
+    position: absolute;
+    top: calc(100% + 13px);
+    right: 0;
+    z-index: 1200;
+    overflow: hidden;
+    border: 1px solid #eee6f7;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(46, 25, 78, 0.16);
+    animation: notification-appear 0.2s ease;
+}
+
+@keyframes notification-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+
+.notification-header {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #f0ebf5;
+    background: #fcfaff;
+}
+
+.notification-header h3 {
+    margin: 0;
+    color: #2d2040;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.mark-all-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border: none;
+    border-radius: 7px;
+    color: #7950c2;
+    background: #f1eaff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.mark-all-read:hover {
+    background: #e5d8ff;
+}
+
+/* Notification List */
+
+.notification-list {
+    max-height: 390px;
+    overflow-y: auto;
+}
+
+.notification-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #d9c9ef;
+}
+
+.notification-empty {
+    margin: 0;
+    padding: 35px 18px;
+    color: #92879f;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Individual Notification */
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #f2edf7;
+    background: #ffffff;
+    transition: background 0.2s ease;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background: #faf8fd;
+}
+
+.notification-item.unread {
+    background: #f8f4ff;
+    border-left: 3px solid #8955d6;
+}
+
+.notification-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.notification-content p {
+    margin: 0 0 7px;
+    color: #40344f;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.notification-item.unread .notification-content p {
+    color: #38244f;
+    font-weight: 650;
+}
+
+.notification-content small {
+    color: #998fa5;
+    font-size: 10px;
+}
+
+/* Mark Read Button */
+
+.mark-read-btn {
+    flex-shrink: 0;
+    padding: 6px 8px;
+    border: 1px solid #e6dafa;
+    border-radius: 7px;
+    color: #7950c2;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mark-read-btn:hover {
+    color: #ffffff;
+    background: #7950c2;
+    border-color: #7950c2;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .notification-dropdown {
+        position: fixed;
+        top: 76px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        max-width: none;
+    }
+
+    .notification-item {
+        padding: 14px;
+    }
+}
+
+.notification-header-actions,
+.notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-header-actions > button:last-child,
+.notification-actions > button:last-child {
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+}
+
+.notification-content strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.notification-actions {
+    flex-shrink: 0;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

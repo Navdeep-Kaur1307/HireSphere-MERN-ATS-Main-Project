@@ -1,0 +1,309 @@
+
+/* =========================================
+   HireSphere - Modern Navbar
+   Purple Theme
+========================================= */
+
+.navbar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #eee8f8;
+    box-shadow: 0 4px 20px rgba(65, 35, 110, 0.05);
+    backdrop-filter: blur(14px);
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 78px;
+    margin: auto;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Brand */
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #241638;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-brand > span:last-child span {
+    color: #8652d6;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #a477ef, #7040c5);
+    box-shadow: 0 5px 13px rgba(112, 64, 197, 0.2);
+}
+
+/* Navigation */
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    gap: 28px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.nav-link {
+    padding: 10px 13px;
+    border-radius: 9px;
+    color: #71677f;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #7545c5;
+    background: #f6f1ff;
+}
+
+.nav-link.active {
+    color: #7545c5;
+    background: #f1eaff;
+}
+
+/* Actions */
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn,
+.dashboard-link,
+.logout-btn {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.login-btn {
+    color: #7545c5;
+    background: #f7f2ff;
+    border: 1px solid #eadffc;
+}
+
+.login-btn:hover {
+    background: #eee4ff;
+}
+
+.register-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #9667e8, #7040c5);
+    border: 1px solid transparent;
+    box-shadow: 0 5px 13px rgba(112, 64, 197, 0.18);
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #8251d6, #6033ae);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px rgba(112, 64, 197, 0.24);
+}
+
+.dashboard-link {
+    color: #7545c5;
+    background: #f4edff;
+}
+
+.dashboard-link:hover {
+    background: #e9ddff;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #eee7f7;
+    border-radius: 10px;
+    color: #554766;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.navbar-user svg {
+    color: #8652d6;
+}
+
+.logout-btn {
+    color: #c34b64;
+    background: #fff2f4;
+    border: 1px solid #ffe0e6;
+}
+
+.logout-btn:hover {
+    color: #ffffff;
+    background: #d94d69;
+}
+
+/* Mobile Menu Button */
+
+.mobile-menu-btn {
+    width: 42px;
+    height: 42px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e9dff6;
+    border-radius: 10px;
+    color: #7545c5;
+    background: #f7f2ff;
+    cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .navbar-container {
+        padding: 0 3%;
+    }
+
+    .navbar-menu {
+        gap: 13px;
+    }
+
+    .navbar-links {
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+
+    .login-btn,
+    .register-btn,
+    .dashboard-link,
+    .logout-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 850px) {
+    .navbar-container {
+        min-height: 70px;
+        padding: 0 22px;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .navbar-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px;
+        background: #ffffff;
+        border-top: 1px solid #eee8f8;
+        box-shadow: 0 15px 25px rgba(65, 35, 110, 0.09);
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-links {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .navbar-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar-user {
+        justify-content: center;
+    }
+
+    .login-btn,
+    .register-btn,
+    .dashboard-link,
+    .logout-btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        padding: 0 15px;
+    }
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .navbar-menu {
+        padding: 18px 16px;
+    }
+}

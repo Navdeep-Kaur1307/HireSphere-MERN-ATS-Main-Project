@@ -1,0 +1,246 @@
+
+/* =========================================
+   HireSphere - Job Card
+   Modern Purple Theme
+========================================= */
+
+.job-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid #eee7f7;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(65, 35, 110, 0.045);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    border-color: #d9c6fa;
+    box-shadow: 0 14px 32px rgba(92, 52, 155, 0.12);
+}
+
+/* Header */
+
+.job-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.job-company-logo {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #eee7f7;
+    border-radius: 14px;
+    color: #8050ce;
+    background: #f6f1ff;
+}
+
+.job-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+}
+
+.job-save-btn {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee7f7;
+    border-radius: 11px;
+    color: #8b7b9e;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.job-save-btn:hover {
+    color: #7545c5;
+    background: #f5efff;
+    border-color: #d8c4fa;
+}
+
+.job-save-btn.saved {
+    color: #7545c5;
+    background: #f1e9ff;
+    border-color: #d8c4fa;
+}
+
+.job-save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Content */
+
+.job-card-content {
+    flex: 1;
+}
+
+.job-card-title {
+    margin: 0 0 9px;
+    color: #281d39;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+    overflow-wrap: anywhere;
+}
+
+.job-company-name {
+    margin: 0 0 17px;
+    color: #7951b5;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* Job Meta */
+
+.job-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    margin-bottom: 18px;
+}
+
+.job-card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #81778e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.job-card-meta svg {
+    flex-shrink: 0;
+    color: #9569d5;
+}
+
+/* Salary */
+
+.job-card-salary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: #6336a8;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.job-card-salary svg {
+    flex-shrink: 0;
+}
+
+/* Skills */
+
+.job-card-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.job-card-skills span {
+    padding: 7px 11px;
+    border: 1px solid #e9def8;
+    border-radius: 7px;
+    color: #7045ad;
+    background: #f7f3ff;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.job-card-skills .more-skills {
+    color: #81758f;
+    background: #f5f3f8;
+    border-color: #ebe7f0;
+}
+
+/* Footer */
+
+.job-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 17px;
+    border-top: 1px solid #f0ebf5;
+}
+
+.job-posted-date {
+    color: #93899f;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.job-details-btn {
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #9667e8, #7040c5);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.job-details-btn:hover {
+    background: linear-gradient(135deg, #8050d5, #6034ae);
+    box-shadow: 0 5px 13px rgba(112, 64, 197, 0.2);
+    transform: translateY(-2px);
+}
+
+.job-details-btn.disabled {
+    color: #91869f;
+    background: #f1edf5;
+    border-color: #e9e2ef;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .job-card {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .job-card-title {
+        font-size: 17px;
+    }
+
+    .job-card-meta {
+        gap: 9px 12px;
+    }
+
+    .job-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .job-details-btn {
+        width: 100%;
+    }
+}
+

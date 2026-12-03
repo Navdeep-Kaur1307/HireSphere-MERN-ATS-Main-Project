@@ -1,0 +1,717 @@
+/* =========================================
+   HireSphere - Recruiter Applicants
+   Modern Purple Theme
+========================================= */
+
+.applicants-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    background: #faf9fd;
+    color: #29213f;
+}
+
+/* Page Heading */
+
+.applicants-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.applicants-heading h1 {
+    margin: 8px 0;
+    color: #29213f;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.applicants-heading p {
+    margin: 0;
+    color: #817991;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.page-eyebrow {
+    color: #7041c5;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.applicants-heading-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #7041c5;
+    background: #f0e9ff;
+    border-radius: 18px;
+}
+
+/* Statistics */
+
+.applicants-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.applicant-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #eee8f7;
+    border-radius: 15px;
+    color: #7041c5;
+    box-shadow: 0 4px 15px rgba(42, 25, 75, 0.04);
+    transition: 0.25s ease;
+}
+
+.applicant-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(42, 25, 75, 0.08);
+}
+
+.applicant-stat-card>svg {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    flex-shrink: 0;
+    background: #f0e9ff;
+    border-radius: 13px;
+}
+
+.applicant-stat-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #817991;
+    font-size: 12px;
+}
+
+.applicant-stat-card h3 {
+    margin: 0;
+    color: #29213f;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+/* Success and Error Messages */
+
+.dashboard-error,
+.dashboard-success {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.dashboard-error {
+    color: #c43f4b;
+    background: #fff0f0;
+    border: 1px solid #f8dddd;
+}
+
+.dashboard-success {
+    color: #168653;
+    background: #e9f9f0;
+    border: 1px solid #c9efd9;
+}
+
+/* Toolbar */
+
+.applicants-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.applicants-search {
+    flex: 1;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 15px;
+    color: #817991;
+    background: #ffffff;
+    border: 1px solid #e9e1f3;
+    border-radius: 11px;
+    transition: 0.2s ease;
+}
+
+.applicants-search:focus-within {
+    border-color: #a783e5;
+    box-shadow: 0 0 0 3px rgba(112, 65, 197, 0.08);
+}
+
+.applicants-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #33264d;
+    font-size: 13px;
+}
+
+.applicants-search input::placeholder {
+    color: #a49bae;
+}
+
+/* Filter */
+
+.applicants-filter {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    color: #7041c5;
+    background: #ffffff;
+    border: 1px solid #e9e1f3;
+    border-radius: 11px;
+}
+
+.applicants-filter select {
+    min-width: 150px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #514365;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Applicants List */
+
+.applicants-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Applicant Card */
+
+.applicant-card {
+    min-width: 0;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #eee8f7;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(42, 25, 75, 0.035);
+    transition: 0.25s ease;
+}
+
+.applicant-card:hover {
+    border-color: #d5c1f5;
+    box-shadow: 0 8px 22px rgba(80, 49, 130, 0.07);
+    transform: translateY(-3px);
+}
+
+/* Applicant Main */
+
+.applicant-card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.applicant-avatar {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #7041c5;
+    background: #f0e9ff;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.applicant-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.applicant-information h3 {
+    margin: 2px 0 6px;
+    color: #33264d;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.applicant-job-title {
+    margin: 0 0 12px;
+    color: #817991;
+    font-size: 13px;
+}
+
+/* Contact Information */
+
+.applicant-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 15px;
+    margin-bottom: 11px;
+}
+
+.applicant-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #817991;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.applicant-applied-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #91889f;
+    font-size: 11px;
+}
+
+/* Applicant Status */
+
+.applicant-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #a46a13;
+    background: #fff5df;
+}
+
+.status-reviewed {
+    color: #4265b5;
+    background: #edf2ff;
+}
+
+.status-shortlisted {
+    color: #168653;
+    background: #e5f8ef;
+}
+
+.status-rejected {
+    color: #c43f4b;
+    background: #fff0f0;
+}
+
+.status-accepted {
+    color: #168653;
+    background: #dcf8e8;
+}
+
+/* Applicant Actions */
+
+.applicant-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding-top: 16px;
+    border-top: 1px solid #f1edf6;
+}
+
+.applicant-action-btn,
+.applicant-shortlist-btn,
+.applicant-reject-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.applicant-action-btn {
+    color: #7041c5;
+    background: #f5f0ff;
+    border: 1px solid #e8ddfa;
+}
+
+.applicant-action-btn:hover {
+    background: #e9defb;
+    border-color: #d5c1f5;
+}
+
+.applicant-shortlist-btn {
+    color: #168653;
+    background: #e8f8ef;
+    border: 1px solid #ccefdc;
+}
+
+.applicant-shortlist-btn:hover {
+    background: #d8f3e3;
+}
+
+.applicant-reject-btn {
+    color: #d84d4d;
+    background: #fff0f0;
+    border: 1px solid #f8dddd;
+}
+
+.applicant-reject-btn:hover {
+    background: #ffe1e1;
+}
+
+.applicant-shortlist-btn:disabled,
+.applicant-reject-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Empty State */
+
+.applicants-empty {
+    grid-column: 1 / -1;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #d9c9ef;
+    border-radius: 16px;
+}
+
+.applicants-empty>svg {
+    width: 75px;
+    height: 75px;
+    padding: 17px;
+    margin-bottom: 17px;
+    color: #7041c5;
+    background: #f0e9ff;
+    border-radius: 22px;
+}
+
+.applicants-empty h3 {
+    margin: 0 0 9px;
+    color: #33264d;
+    font-size: 19px;
+}
+
+.applicants-empty p {
+    max-width: 390px;
+    margin: 0;
+    color: #817991;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Applicant Details Modal */
+
+.applicant-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(31, 22, 48, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.applicant-modal {
+    width: 100%;
+    max-width: 570px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #eee8f7;
+    border-radius: 17px;
+    box-shadow: 0 20px 60px rgba(25, 15, 45, 0.2);
+}
+
+/* Modal Header */
+
+.applicant-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.applicant-modal-header h2 {
+    margin: 0 0 6px;
+    color: #29213f;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.applicant-modal-header p {
+    margin: 0;
+    color: #817991;
+    font-size: 13px;
+}
+
+.applicant-modal-header>button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #817991;
+    background: #f5f1fa;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.applicant-modal-header>button:hover {
+    color: #7041c5;
+    background: #eee5fc;
+}
+
+/* Modal Profile */
+
+.applicant-modal-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    margin-bottom: 20px;
+    background: #faf7ff;
+    border: 1px solid #eee5fa;
+    border-radius: 13px;
+}
+
+.applicant-large-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+}
+
+.applicant-modal-profile h3 {
+    margin: 0 0 5px;
+    color: #33264d;
+    font-size: 17px;
+}
+
+.applicant-modal-profile p {
+    margin: 0;
+    color: #817991;
+    font-size: 13px;
+}
+
+/* Modal Details */
+
+.applicant-modal-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.applicant-modal-details>div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 13px;
+    color: #7041c5;
+    background: #faf8fd;
+    border: 1px solid #f0eaf7;
+    border-radius: 10px;
+}
+
+.applicant-modal-details span {
+    min-width: 0;
+    color: #665b76;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Skills */
+
+.applicant-modal-skills {
+    margin-bottom: 20px;
+}
+
+.applicant-modal-skills h4 {
+    margin: 0 0 12px;
+    color: #33264d;
+    font-size: 14px;
+}
+
+.applicant-modal-skills>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.applicant-modal-skills span {
+    padding: 7px 12px;
+    color: #7041c5;
+    background: #f0e9ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Resume Link */
+
+.applicant-resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    margin-bottom: 20px;
+    color: #7041c5;
+    background: #f5f0ff;
+    border: 1px solid #e8ddfa;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.applicant-resume-link:hover {
+    background: #e9defb;
+}
+
+/* Modal Actions */
+
+.applicant-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #f1edf6;
+}
+
+.applicant-modal-actions button {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+    .applicants-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .applicants-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .applicants-page {
+        padding: 18px;
+    }
+
+    .applicants-heading {
+        align-items: flex-start;
+    }
+
+    .applicants-heading h1 {
+        font-size: 24px;
+    }
+
+    .applicants-heading-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .applicants-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .applicant-stat-card {
+        padding: 17px;
+    }
+
+    .applicants-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .applicants-filter select {
+        width: 100%;
+    }
+
+    .applicant-card {
+        padding: 16px;
+    }
+
+    .applicant-card-main {
+        flex-wrap: wrap;
+    }
+
+    .applicant-status {
+        margin-left: 63px;
+    }
+
+    .applicant-card-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .applicant-card-actions>* {
+        width: 100%;
+    }
+
+    .applicant-modal {
+        padding: 19px;
+    }
+
+    .applicant-modal-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .applicants-page {
+        padding: 13px;
+    }
+
+    .applicant-card-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .applicant-modal-actions {
+        flex-direction: column;
+    }
+
+    .applicant-modal-actions button {
+        width: 100%;
+    }
+}

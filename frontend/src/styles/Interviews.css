@@ -1,0 +1,672 @@
+
+/* =========================================
+   HireSphere - Interview Management
+   Modern Purple Theme
+========================================= */
+
+.interviews-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    background: #faf9fd;
+    color: #29213f;
+}
+
+/* Page Heading */
+
+.interviews-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-eyebrow {
+    display: inline-block;
+    color: #9061c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.interviews-heading h1 {
+    font-size: 29px;
+    font-weight: 750;
+    color: #302044;
+    margin: 0 0 8px;
+}
+
+.interviews-heading p {
+    color: #82798e;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Schedule Button */
+
+.schedule-interview-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 11px;
+    background: #7542a8;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.schedule-interview-btn:hover {
+    background: #60318f;
+    transform: translateY(-2px);
+}
+
+/* Statistics */
+
+.interviews-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.interview-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #eee7f5;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(66, 35, 96, 0.04);
+}
+
+.interview-stat-card > svg {
+    flex-shrink: 0;
+    color: #8752b7;
+    background: #f3eafa;
+    padding: 11px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+}
+
+.interview-stat-card span {
+    display: block;
+    color: #82798e;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.interview-stat-card h3 {
+    color: #302044;
+    font-size: 24px;
+    font-weight: 750;
+    margin: 0;
+}
+
+/* Messages */
+
+.dashboard-error,
+.dashboard-success {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.dashboard-error {
+    color: #b42335;
+    background: #fff0f1;
+    border: 1px solid #ffd5d9;
+}
+
+.dashboard-success {
+    color: #18794e;
+    background: #eaf8f0;
+    border: 1px solid #c5ecd5;
+}
+
+/* Search and Filter */
+
+.interviews-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.interviews-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 15px;
+    height: 46px;
+    background: #fff;
+    border: 1px solid #e9e1f1;
+    border-radius: 11px;
+}
+
+.interviews-search svg {
+    color: #9277a9;
+    flex-shrink: 0;
+}
+
+.interviews-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #302044;
+    font-size: 14px;
+}
+
+.interviews-search input::placeholder {
+    color: #aaa1b5;
+}
+
+.interviews-toolbar > select {
+    min-width: 170px;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #e9e1f1;
+    border-radius: 11px;
+    outline: none;
+    background: #fff;
+    color: #514461;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Interview List */
+
+.interviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.interview-card {
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #eee7f5;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(66, 35, 96, 0.04);
+    transition: 0.25s ease;
+}
+
+.interview-card:hover {
+    border-color: #d8c2ed;
+    box-shadow: 0 9px 25px rgba(66, 35, 96, 0.08);
+}
+
+.interview-card-main {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+/* Date Box */
+
+.interview-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 85px;
+    min-height: 85px;
+    padding: 12px;
+    color: #7844a7;
+    background: #f5edfc;
+    border-radius: 13px;
+}
+
+.interview-date-box span {
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+}
+
+/* Interview Information */
+
+.interview-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.interview-information h3 {
+    margin: 0 0 6px;
+    color: #302044;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.interview-information > p {
+    margin: 0 0 12px;
+    color: #8a7d98;
+    font-size: 13px;
+}
+
+.interview-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.interview-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #776b85;
+    font-size: 12px;
+}
+
+.interview-meta svg {
+    color: #9567bd;
+}
+
+/* Status */
+
+.interview-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-active {
+    color: #6740a0;
+    background: #f1e8fb;
+}
+
+.status-completed {
+    color: #18794e;
+    background: #e8f7ee;
+}
+
+.status-rejected {
+    color: #bd3445;
+    background: #fff0f1;
+}
+
+.status-pending {
+    color: #a36b15;
+    background: #fff6e5;
+}
+
+/* Card Actions */
+
+.interview-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    margin-top: 17px;
+    border-top: 1px solid #f0ebf5;
+}
+
+.interview-action-btn,
+.interview-location,
+.interview-complete-btn,
+.interview-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.interview-action-btn {
+    color: #7041a0;
+    background: #f4edfb;
+}
+
+.interview-action-btn:hover {
+    background: #e9dcf6;
+}
+
+.interview-location {
+    color: #6f627c;
+    background: #f5f2f8;
+}
+
+.interview-complete-btn {
+    border: none;
+    color: #18794e;
+    background: #eaf8f0;
+    cursor: pointer;
+}
+
+.interview-complete-btn:hover {
+    background: #d7f1e2;
+}
+
+.interview-cancel-btn {
+    border: none;
+    color: #bd3445;
+    background: #fff0f1;
+    cursor: pointer;
+}
+
+.interview-cancel-btn:hover {
+    background: #ffdcdf;
+}
+
+/* Empty State */
+
+.interviews-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 35px 20px;
+    background: #fff;
+    border: 1px dashed #d9c9e8;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.interviews-empty > svg {
+    color: #a17ac4;
+    margin-bottom: 15px;
+}
+
+.interviews-empty h3 {
+    margin: 0 0 8px;
+    color: #39284d;
+    font-size: 18px;
+}
+
+.interviews-empty p {
+    margin: 0;
+    color: #92879e;
+    font-size: 13px;
+}
+
+/* Modal Overlay */
+
+.interview-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 22, 49, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+/* Modal */
+
+.interview-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 17px;
+    box-shadow: 0 20px 60px rgba(30, 15, 45, 0.2);
+}
+
+.interview-modal-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.interview-modal-heading h2 {
+    margin: 0 0 7px;
+    color: #302044;
+    font-size: 21px;
+}
+
+.interview-modal-heading p {
+    margin: 0;
+    color: #92879e;
+    font-size: 13px;
+}
+
+.interview-modal-heading > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 9px;
+    color: #776b85;
+    background: #f5f1f8;
+    cursor: pointer;
+}
+
+.interview-modal-heading > button:hover {
+    color: #7542a8;
+    background: #eee4f7;
+}
+
+/* Form */
+
+.interview-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.interview-modal .form-group label {
+    color: #473655;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.interview-modal .form-group input,
+.interview-modal .form-group select,
+.interview-modal .form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #e6ddec;
+    border-radius: 9px;
+    outline: none;
+    color: #39284d;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.interview-modal .form-group input:focus,
+.interview-modal .form-group select:focus,
+.interview-modal .form-group textarea:focus {
+    border-color: #9563c1;
+    box-shadow: 0 0 0 3px rgba(149, 99, 193, 0.12);
+}
+
+.interview-modal .form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.interview-modal .form-group small {
+    color: #bd3445;
+    font-size: 11px;
+}
+
+/* Modal Buttons */
+
+.interview-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    padding-top: 8px;
+}
+
+.interview-modal-cancel,
+.interview-modal-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.interview-modal-cancel {
+    border: 1px solid #e6ddec;
+    color: #655775;
+    background: #fff;
+}
+
+.interview-modal-cancel:hover {
+    background: #f7f3fa;
+}
+
+.interview-modal-submit {
+    border: none;
+    color: #fff;
+    background: #7542a8;
+}
+
+.interview-modal-submit:hover {
+    background: #60318f;
+}
+
+.interview-modal-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .interviews-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .interviews-page {
+        padding: 18px 14px;
+    }
+
+    .interviews-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .interviews-heading h1 {
+        font-size: 23px;
+    }
+
+    .schedule-interview-btn {
+        width: 100%;
+    }
+
+    .interviews-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .interview-stat-card {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .interview-stat-card > svg {
+        width: 39px;
+        height: 39px;
+        padding: 9px;
+    }
+
+    .interview-stat-card h3 {
+        font-size: 20px;
+    }
+
+    .interview-stat-card span {
+        font-size: 11px;
+    }
+
+    .interviews-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .interviews-search {
+        max-width: none;
+    }
+
+    .interviews-toolbar > select {
+        width: 100%;
+    }
+
+    .interview-card {
+        padding: 15px;
+    }
+
+    .interview-card-main {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .interview-date-box {
+        min-width: 65px;
+        min-height: 70px;
+    }
+
+    .interview-information {
+        flex: 1;
+    }
+
+    .interview-status {
+        margin-left: 78px;
+    }
+
+    .interview-card-actions {
+        gap: 8px;
+    }
+
+    .interview-modal {
+        padding: 19px;
+    }
+
+    .interview-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .interview-modal-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .interviews-stats {
+        grid-template-columns: 1fr;
+    }
+}
