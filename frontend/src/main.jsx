@@ -27,7 +27,11 @@ import "./styles/CompanyProfile.css";
 import "./styles/MyApplicants.css";
 import "./styles/ForgotPassword.css";
 import "./styles/CandidateDashboard.css";
-
+import "./styles/AdminCompanies.css";
+import "./styles/AdminJobs.css";
+import "./styles/AdminUsers.css";
+import "./styles/PostJobs.css";
+import "./styles/CompanyProfile.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>

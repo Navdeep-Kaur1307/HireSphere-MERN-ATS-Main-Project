@@ -2,41 +2,41 @@
 const express = require("express");
 const router = express.Router();
 
-// Middleware
+const {
+    getAllJobs,
+    updateJobStatus,
+    deleteJob,
+    getAllUsers,
+    updateUserStatus,
+    deleteUser
+} = require("../controllers/adminController");
+
 const { protect } = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 
-// Dashboard controller
 const {
     getAdminDashboard
 } = require("../controllers/dashboardController");
 
-// Company controllers
 const {
     getAllCompaniesForAdmin,
     updateCompanyApproval
 } = require("../controllers/companyController");
 
-// Admin routes
-// All routes require admin authentication
-router.use(protect, authorizeRoles("admin"));
+router.use(protect);
+router.use(authorizeRoles("admin"));
 
-// Get admin dashboard statistics
-router.get(
-    "/dashboard",
-    getAdminDashboard
-);
+router.get("/dashboard", getAdminDashboard);
 
-// Get all companies
-router.get(
-    "/companies",
-    getAllCompaniesForAdmin
-);
+router.get("/companies", getAllCompaniesForAdmin);
+router.patch("/companies/:id/approval", updateCompanyApproval);
 
-// Approve or reject company (current model uses isApproved boolean)
-router.patch(
-    "/companies/:id/approval",
-    updateCompanyApproval
-);
+router.get("/users", getAllUsers);
+router.patch("/users/:id/status", updateUserStatus);
+router.delete("/users/:id", deleteUser);
+
+router.get("/jobs", getAllJobs);
+router.patch("/jobs/:id/status", updateJobStatus);
+router.delete("/jobs/:id", deleteJob);
 
 module.exports = router;

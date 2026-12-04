@@ -6,7 +6,7 @@ const router = express.Router();
 const { protect } = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 
-// Controllers
+// Application controllers
 const {
     applyForJob,
     getMyApplications,
@@ -15,7 +15,6 @@ const {
     updateApplicationStatus,
     withdrawApplication
 } = require("../controllers/applicationController");
-
 
 // ======================================
 // CANDIDATE ROUTES
@@ -37,7 +36,7 @@ router.get(
     getMyApplications
 );
 
-// Withdraw an application
+// Withdraw application
 router.patch(
     "/withdraw/:id",
     protect,
@@ -45,12 +44,11 @@ router.patch(
     withdrawApplication
 );
 
-
 // ======================================
 // RECRUITER ROUTES
 // ======================================
 
-// Get all applications received by logged-in recruiter
+// Get all applications received by recruiter
 router.get(
     "/recruiter",
     protect,
@@ -74,5 +72,5 @@ router.patch(
     updateApplicationStatus
 );
 
-
 module.exports = router;
+

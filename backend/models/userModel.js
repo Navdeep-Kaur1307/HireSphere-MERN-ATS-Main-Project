@@ -56,36 +56,32 @@ const userSchema = new mongoose.Schema(
             type: Boolean,
             default: false
         },
-        // Email Verification OTP (hashed)
-verificationOTPHash: {
-    type: String,
-    default: null
-},
 
-// Email Verification OTP expiry
-verificationOTPExpires: {
-    type: Date,
-    default: null
-},
-
-        isActive: {
-            type: Boolean,
-            default: true
+        verificationOTPHash: {
+            type: String,
+            default: null
         },
 
-        // Forgot Password OTP (hashed)
+        verificationOTPExpires: {
+            type: Date,
+            default: null
+        },
+
         resetPasswordOTPHash: {
             type: String,
             default: null
         },
 
-        // OTP expiry time
         resetPasswordOTPExpires: {
             type: Date,
             default: null
+        },
+
+        isActive: {
+            type: Boolean,
+            default: true
         }
     },
-    
     {
         timestamps: true
     }

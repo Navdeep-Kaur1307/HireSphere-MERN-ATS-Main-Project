@@ -1,7 +1,61 @@
 
-const Job = require("../models/jobModel");
+const mongoose = require("mongoose");
 
-// Create Job
+const Job = require("../models/jobModel");
+const Company = require("../models/companyModel");
+
+// Escape special characters in search input
+const escapeRegex = (value) => {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+};
+
+// Handle common database errors
+const handleError = (error, res, defaultMessage) => {
+    console.error(defaultMessage, error);
+
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+
+    if (error.name === "CastError") {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid ID or data format"
+        });
+    }
+
+    if (error.code === 11000) {
+        return res.status(409).json({
+            success: false,
+            message: "Duplicate record already exists"
+        });
+    }
+
+    return res.status(500).json({
+        success: false,
+        message: defaultMessage
+    });
+};
+
+// Pagination helper
+const getPagination = (page, limit) => {
+    const currentPage = Math.max(1, Number(page) || 1);
+
+    const pageLimit = Math.min(
+        100,
+        Math.max(1, Number(limit) || 10)
+    );
+
+    return {
+        currentPage,
+        pageLimit,
+        skip: (currentPage - 1) * pageLimit
+    };
+};
+
 const createJob = async (req, res) => {
     try {
         const {
@@ -13,16 +67,57 @@ const createJob = async (req, res) => {
             salary,
             experience,
             skills,
-            deadline
+            deadline,
+            vacancies
         } = req.body;
 
-        if (!title || !description || !company || !location || !jobType) {
+        // Required field validation
+        if (
+            !title ||
+            !description ||
+            !company ||
+            !location ||
+            !jobType ||
+            !experience ||
+            !deadline ||
+            !Array.isArray(skills) ||
+            skills.length === 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide all required job details"
             });
         }
 
+        // Validate company ID
+        if (!mongoose.isValidObjectId(company)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid company ID"
+            });
+        }
+
+        // Check whether company exists
+        const existingCompany = await Company.findById(company);
+
+        if (!existingCompany) {
+            return res.status(404).json({
+                success: false,
+                message: "Company not found"
+            });
+        }
+
+        // Validate deadline
+        const jobDeadline = new Date(deadline);
+
+        if (Number.isNaN(jobDeadline.getTime())) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid job deadline"
+            });
+        }
+
+        // Create job
         const job = await Job.create({
             title,
             description,
@@ -32,7 +127,8 @@ const createJob = async (req, res) => {
             salary,
             experience,
             skills,
-            deadline,
+            deadline: jobDeadline,
+            vacancies,
             recruiter: req.user.id
         });
 
@@ -43,17 +139,14 @@ const createJob = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Create Job Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to create job"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to create job"
+        );
     }
 };
 
-
-// Get All Active Jobs with Search and Filters
 const getAllJobs = async (req, res) => {
     try {
         const {
@@ -69,32 +162,43 @@ const getAllJobs = async (req, res) => {
             isActive: true
         };
 
-        if (search) {
+        // Search by title, description or skills
+        if (search && search.trim()) {
+            const searchRegex = new RegExp(
+                escapeRegex(search.trim()),
+                "i"
+            );
+
             filter.$or = [
-                { title: { $regex: search, $options: "i" } },
-                { description: { $regex: search, $options: "i" } },
-                { skills: { $regex: search, $options: "i" } }
+                { title: searchRegex },
+                { description: searchRegex },
+                { skills: searchRegex }
             ];
         }
 
-        if (location) {
-            filter.location = {
-                $regex: location,
-                $options: "i"
-            };
+        // Filter by location
+        if (location && location.trim()) {
+            filter.location = new RegExp(
+                escapeRegex(location.trim()),
+                "i"
+            );
         }
 
+        // Filter by job type
         if (jobType) {
             filter.jobType = jobType;
         }
 
+        // Filter by experience
         if (experience) {
             filter.experience = experience;
         }
 
-        const currentPage = Math.max(1, Number(page) || 1);
-        const pageLimit = Math.min(100, Math.max(1, Number(limit) || 10));
-        const skip = (currentPage - 1) * pageLimit;
+        const {
+            currentPage,
+            pageLimit,
+            skip
+        } = getPagination(page, limit);
 
         const [jobs, totalJobs] = await Promise.all([
             Job.find(filter)
@@ -116,17 +220,14 @@ const getAllJobs = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Get Jobs Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to fetch jobs"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to fetch jobs"
+        );
     }
 };
 
-
-// Get Recruiter's Own Jobs
 const getRecruiterJobs = async (req, res) => {
     try {
         const {
@@ -136,26 +237,36 @@ const getRecruiterJobs = async (req, res) => {
             status
         } = req.query;
 
+        // Recruiter can only access own jobs
         const filter = {
             recruiter: req.user.id
         };
 
-        if (search) {
+        // Search jobs
+        if (search && search.trim()) {
+            const searchRegex = new RegExp(
+                escapeRegex(search.trim()),
+                "i"
+            );
+
             filter.$or = [
-                { title: { $regex: search, $options: "i" } },
-                { description: { $regex: search, $options: "i" } }
+                { title: searchRegex },
+                { description: searchRegex }
             ];
         }
 
+        // Filter by active/inactive status
         if (status === "active") {
             filter.isActive = true;
         } else if (status === "inactive") {
             filter.isActive = false;
         }
 
-        const currentPage = Math.max(1, Number(page) || 1);
-        const pageLimit = Math.min(100, Math.max(1, Number(limit) || 10));
-        const skip = (currentPage - 1) * pageLimit;
+        const {
+            currentPage,
+            pageLimit,
+            skip
+        } = getPagination(page, limit);
 
         const [jobs, totalJobs] = await Promise.all([
             Job.find(filter)
@@ -177,20 +288,27 @@ const getRecruiterJobs = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Get Recruiter Jobs Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to fetch recruiter jobs"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to fetch recruiter jobs"
+        );
     }
 };
 
-
-// Get Single Job
 const getJobById = async (req, res) => {
     try {
-        const job = await Job.findById(req.params.id)
+        const { id } = req.params;
+
+        // Validate Job ID
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid job ID"
+            });
+        }
+
+        const job = await Job.findById(id)
             .populate("recruiter", "name email phone")
             .populate("company");
 
@@ -207,19 +325,27 @@ const getJobById = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Get Job Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to fetch job details"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to fetch job details"
+        );
     }
 };
 
-
-// Update Job
 const updateJob = async (req, res) => {
     try {
+        const { id } = req.params;
+
+        // Validate Job ID
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid job ID"
+            });
+        }
+
+        // Only allowed fields can be updated
         const allowedFields = [
             "title",
             "description",
@@ -229,6 +355,7 @@ const updateJob = async (req, res) => {
             "experience",
             "skills",
             "deadline",
+            "vacancies",
             "isActive"
         ];
 
@@ -247,17 +374,36 @@ const updateJob = async (req, res) => {
             });
         }
 
+        // Validate deadline if provided
+        if (updates.deadline !== undefined) {
+            const jobDeadline = new Date(updates.deadline);
+
+            if (Number.isNaN(jobDeadline.getTime())) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid job deadline"
+                });
+            }
+
+            updates.deadline = jobDeadline;
+        }
+
+        // Update only recruiter's own job
         const job = await Job.findOneAndUpdate(
             {
-                _id: req.params.id,
+                _id: id,
                 recruiter: req.user.id
             },
-            { $set: updates },
+            {
+                $set: updates
+            },
             {
                 new: true,
                 runValidators: true
             }
-        );
+        )
+            .populate("company")
+            .populate("recruiter", "name email");
 
         if (!job) {
             return res.status(404).json({
@@ -273,21 +419,29 @@ const updateJob = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Update Job Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to update job"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to update job"
+        );
     }
 };
 
-
-// Delete Job
 const deleteJob = async (req, res) => {
     try {
+        const { id } = req.params;
+
+        // Validate Job ID
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid job ID"
+            });
+        }
+
+        // Recruiter can delete only own job
         const job = await Job.findOneAndDelete({
-            _id: req.params.id,
+            _id: id,
             recruiter: req.user.id
         });
 
@@ -304,15 +458,13 @@ const deleteJob = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Delete Job Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to delete job"
-        });
+        return handleError(
+            error,
+            res,
+            "Unable to delete job"
+        );
     }
 };
-
 
 module.exports = {
     createJob,

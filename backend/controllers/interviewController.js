@@ -356,17 +356,10 @@ const updateInterview = async (req, res) => {
 };
 
 // Update Interview Status
+
 const updateInterviewStatus = async (req, res) => {
     try {
-        const { id } = req.params;
         const { status } = req.body;
-
-        if (!isValidId(id)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid interview ID"
-            });
-        }
 
         const allowedStatuses = [
             "scheduled",
@@ -382,50 +375,19 @@ const updateInterviewStatus = async (req, res) => {
         }
 
         const interview = await Interview.findOne({
-            _id: id,
+            _id: req.params.id,
             recruiter: req.user.id
         });
 
         if (!interview) {
             return res.status(404).json({
                 success: false,
-                message: "Interview not found or you are not authorized"
-            });
-        }
-
-        if (interview.status === status) {
-            return res.status(200).json({
-                success: true,
-                message: "Interview already has this status",
-                interview
+                message: "Interview not found"
             });
         }
 
         interview.status = status;
         await interview.save();
-
-        const messages = {
-            scheduled: {
-                title: "Interview Scheduled",
-                message: "Your interview has been marked as scheduled."
-            },
-            completed: {
-                title: "Interview Completed",
-                message: "Your interview has been marked as completed."
-            },
-            cancelled: {
-                title: "Interview Cancelled",
-                message: "Your scheduled interview has been cancelled."
-            }
-        };
-
-        await sendNotification(req, {
-            user: interview.candidate,
-            title: messages[status].title,
-            message: messages[status].message,
-            type: "interview",
-            link: "/candidate/dashboard"
-        });
 
         return res.status(200).json({
             success: true,
@@ -434,11 +396,9 @@ const updateInterviewStatus = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Update Interview Status Error:", error);
-
         return res.status(500).json({
             success: false,
-            message: "Unable to update interview status"
+            message: error.message
         });
     }
 };

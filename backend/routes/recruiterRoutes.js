@@ -14,7 +14,7 @@ const {
 // Job controllers
 const {
     createJob,
-    getAllJobs,
+    getRecruiterJobs,
     updateJob,
     deleteJob
 } = require("../controllers/jobController");
@@ -37,76 +37,24 @@ const {
 // All recruiter routes require recruiter authentication
 router.use(protect, authorizeRoles("recruiter"));
 
-// Get recruiter dashboard
-router.get(
-    "/dashboard",
-    getRecruiterDashboard
-);
+// Dashboard
+router.get("/dashboard", getRecruiterDashboard);
 
-// Create job
-router.post(
-    "/jobs",
-    createJob
-);
+// Jobs
+router.post("/jobs", createJob);
+router.get("/jobs", getRecruiterJobs);
+router.put("/jobs/:id", updateJob);
+router.delete("/jobs/:id", deleteJob);
 
-// Get all jobs
-router.get(
-    "/jobs",
-    getAllJobs
-);
+// Applications
+router.get("/jobs/:jobId/applications", getJobApplications);
+router.patch("/applications/:id/status", updateApplicationStatus);
 
-// Update job
-router.put(
-    "/jobs/:id",
-    updateJob
-);
-
-// Delete job
-router.delete(
-    "/jobs/:id",
-    deleteJob
-);
-
-// Get applications for a job
-router.get(
-    "/jobs/:jobId/applications",
-    getJobApplications
-);
-
-// Update application status
-router.patch(
-    "/applications/:id/status",
-    updateApplicationStatus
-);
-
-// Get recruiter interviews
-router.get(
-    "/interviews",
-    getRecruiterInterviews
-);
-
-// Schedule interview
-router.post(
-    "/interviews",
-    scheduleInterview
-);
-
-// Update interview details
-router.put(
-    "/interviews/:id",
-    updateInterview
-);
-
-// Update interview status
-router.patch(
-    "/interviews/:id/status",
-    updateInterviewStatus
-);
-
-// Cancel interview
-router.delete(
-    "/interviews/:id",
-    cancelInterview
-);
+// Interviews
+router.get("/interviews", getRecruiterInterviews);
+router.post("/interviews", scheduleInterview);
+router.put("/interviews/:id", updateInterview);
+router.patch("/interviews/:id/status", updateInterviewStatus);
+router.delete("/interviews/:id", cancelInterview);
 
 module.exports = router;
