@@ -14,7 +14,7 @@ The platform provides separate dashboards and role-based functionalities for Adm
 ## Live Demo
 
 **Frontend (Vercel):**  
-https://frontend-eight-omega-ope0zh0bqv.vercel.app/
+https://frontend-eight-omega-ope0zh0bqv.vercel.app/api
 
 **Backend (Render):**  
 https://hiresphere-mern-ats-main-project.onrender.com
