@@ -63,61 +63,59 @@ function AdminCompanies() {
         fetchCompanies();
     }, []);
 
-    // Update company status
-    const handleStatusChange = async (companyId, status) => {
-        const action = status === "approved"
-            ? "approve"
-            : status === "rejected"
-                ? "reject"
-                : "suspend";
+// Update company approval status
+const handleStatusChange = async (companyId, status) => {
+    const isApproved = status === "approved";
 
-        const confirmed = window.confirm(
-            `Are you sure you want to ${action} this company?`
+    const action = isApproved ? "approve" : "remove approval from";
+
+    const confirmed = window.confirm(
+        `Are you sure you want to ${action} this company?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        setProcessingId(companyId);
+        setError("");
+        setSuccess("");
+
+        const response = await API.patch(
+            `/admin/companies/${companyId}/approval`,
+            { isApproved }
         );
 
-        if (!confirmed) return;
+        setCompanies((previous) =>
+            previous.map((company) =>
+                company._id === companyId
+                    ? { ...company, isApproved }
+                    : company
+            )
+        );
 
-        try {
-            setProcessingId(companyId);
-            setError("");
-            setSuccess("");
-
-            const response = await API.patch(
-                `/admin/companies/${companyId}/status`,
-                { status }
-            );
-
-            setCompanies((previous) =>
-                previous.map((company) =>
-                    company._id === companyId
-                        ? { ...company, status }
-                        : company
-                )
-            );
-
-            if (selectedCompany?._id === companyId) {
-                setSelectedCompany((previous) => ({
-                    ...previous,
-                    status
-                }));
-            }
-
-            setSuccess(
-                response.data.message ||
-                `Company ${action}d successfully.`
-            );
-
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                `Unable to ${action} company.`
-            );
-        } finally {
-            setProcessingId(null);
+        if (selectedCompany?._id === companyId) {
+            setSelectedCompany((previous) => ({
+                ...previous,
+                isApproved
+            }));
         }
-    };
 
-    // Normalize company status
+        setSuccess(
+            response.data.message ||
+            `Company ${isApproved ? "approved" : "approval removed"} successfully.`
+        );
+
+    } catch (err) {
+        setError(
+            err.response?.data?.message ||
+            "Unable to update company approval."
+        );
+    } finally {
+        setProcessingId(null);
+    }
+};
+
+        // Normalize company status
     const getStatus = (company) => {
         return (
             company.status ||

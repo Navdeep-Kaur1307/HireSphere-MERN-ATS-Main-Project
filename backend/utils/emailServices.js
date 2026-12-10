@@ -24,7 +24,7 @@ const sendEmail = async ({ to, subject, html, text }) => {
         // Create transporter
         const transporter = nodemailer.createTransport({
             host: SMTP_HOST || "smtp-relay.brevo.com",
-            port: Number(SMTP_PORT) || 587,
+            port: Number(SMTP_PORT) || 2525,
             secure: Number(SMTP_PORT) === 465,
             auth: {
                 user: SMTP_EMAIL,
