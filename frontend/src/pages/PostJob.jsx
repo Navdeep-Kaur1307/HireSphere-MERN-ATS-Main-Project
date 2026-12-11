@@ -9,7 +9,8 @@ import {
     FileText,
     Plus,
     X,
-    Send
+    Send,
+    Calendar
 } from "lucide-react";
 
 import API from "../api/axios";
@@ -23,11 +24,12 @@ function PostJob() {
         company: "",
         description: "",
         location: "",
-        jobType: "Full-time",
+        jobType: "full-time",
         experience: "",
         salaryMin: "",
         salaryMax: "",
         currency: "INR",
+        deadline: "",
         skills: [],
         requirements: ""
     });
@@ -139,6 +141,11 @@ function PostJob() {
             return;
         }
 
+        if (!formData.deadline) {
+            setError("Please select an application deadline.");
+            return;
+        }
+
         if (
             formData.salaryMin &&
             formData.salaryMax &&
@@ -164,6 +171,7 @@ function PostJob() {
                     currency: formData.currency
                 },
                 skills: formData.skills,
+                deadline: formData.deadline,
                 requirements: formData.requirements
                     .split("\n")
                     .map((item) => item.trim())
@@ -184,11 +192,12 @@ function PostJob() {
                     : "",
                 description: "",
                 location: "",
-                jobType: "Full-time",
+                jobType: "full-time",
                 experience: "",
                 salaryMin: "",
                 salaryMax: "",
                 currency: "INR",
+                deadline: "",
                 skills: [],
                 requirements: ""
             });
@@ -362,24 +371,25 @@ function PostJob() {
                                         name="jobType"
                                         value={formData.jobType}
                                         onChange={handleChange}
+                                        required
                                     >
-                                        <option value="Full-time">
+                                        <option value="full-time">
                                             Full-time
                                         </option>
 
-                                        <option value="Part-time">
+                                        <option value="part-time">
                                             Part-time
                                         </option>
 
-                                        <option value="Internship">
+                                        <option value="internship">
                                             Internship
                                         </option>
 
-                                        <option value="Contract">
+                                        <option value="contract">
                                             Contract
                                         </option>
 
-                                        <option value="Remote">
+                                        <option value="remote">
                                             Remote
                                         </option>
                                     </select>
@@ -392,15 +402,62 @@ function PostJob() {
                                     Experience Required *
                                 </label>
 
-                                <input
-                                    type="text"
+                                <select
                                     id="experience"
                                     name="experience"
                                     value={formData.experience}
                                     onChange={handleChange}
-                                    placeholder="e.g. 0-2 years"
                                     required
-                                />
+                                >
+                                    <option value="">
+                                        Select experience
+                                    </option>
+
+                                    <option value="fresher">
+                                        Fresher
+                                    </option>
+
+                                    <option value="0-1 years">
+                                        0-1 years
+                                    </option>
+
+                                    <option value="1-3 years">
+                                        1-3 years
+                                    </option>
+
+                                    <option value="3-5 years">
+                                        3-5 years
+                                    </option>
+
+                                    <option value="5-8 years">
+                                        5-8 years
+                                    </option>
+
+                                    <option value="8+ years">
+                                        8+ years
+                                    </option>
+                                </select>
+                            </div>
+
+                            {/* Deadline */}
+                            <div className="form-group">
+                                <label htmlFor="deadline">
+                                    Application Deadline *
+                                </label>
+
+                                <div className="post-job-input">
+                                    <Calendar size={18} />
+
+                                    <input
+                                        type="date"
+                                        id="deadline"
+                                        name="deadline"
+                                        value={formData.deadline}
+                                        onChange={handleChange}
+                                        min={new Date().toISOString().split("T")[0]}
+                                        required
+                                    />
+                                </div>
                             </div>
 
                             {/* Currency */}
