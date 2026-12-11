@@ -44,26 +44,17 @@ function PostJob() {
     useEffect(() => {
         const fetchCompanies = async () => {
             try {
-                const response = await API.get("/companies/my-company");
+                const response = await API.get("/companies/my-companies");
+const companyList = response.data.companies || [];
 
-                const companyList =
-                    response.data.companies ||
-                    response.data.data ||
-                    (response.data.company
-                        ? [response.data.company]
-                        : []);
+setCompanies(companyList);
 
-                setCompanies(
-                    Array.isArray(companyList) ? companyList : []
-                );
-
-                if (companyList.length === 1) {
-                    setFormData((previous) => ({
-                        ...previous,
-                        company: companyList[0]._id
-                    }));
-                }
-
+if (companyList.length === 1) {
+    setFormData((previous) => ({
+        ...previous,
+        company: companyList[0]._id
+    }));
+}
             } catch (err) {
                 setError(
                     err.response?.data?.message ||
