@@ -7,7 +7,7 @@ import {
     SlidersHorizontal,
     X
 } from "lucide-react";
-
+import "./styles/FindJobs.css";
 import API from "../api/axios";
 import JobCard from "../components/JobCard";
 import Loader from "../components/Loader";
