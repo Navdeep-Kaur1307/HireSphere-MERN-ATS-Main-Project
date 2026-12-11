@@ -17,7 +17,9 @@ const {
     getMyProfile,
     updateMyProfile,
     changePassword,
-    getSavedJobs
+    getSavedJobs,
+    saveJob,
+    removeSavedJob
 } = require("../controllers/userController");
 
 // Resume Controllers
@@ -63,7 +65,18 @@ router.get(
     authorizeRoles("candidate"),
     getSavedJobs
 );
-
+router.post(
+    "/saved-jobs",
+    protect,
+    authorizeRoles("candidate"),
+    saveJob
+);
+router.delete(
+    "/saved-jobs/:jobId",
+    protect,
+    authorizeRoles("candidate"),
+    removeSavedJob
+);
 // Upload candidate resume
 router.post(
     "/resume",
